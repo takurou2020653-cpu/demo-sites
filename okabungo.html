@@ -4,63 +4,530 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>岡文吾商店｜公式案内ページ（サンプル）</title>
+  <title>岡文吾商店｜高崎の極厚トンテキ・洋食・テイクアウト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: sans-serif; margin: 0; padding: 0; background: #faf8f5; color: #333; line-height: 1.6; }
-    .sample-banner { background: #222; color: #fff; text-align: center; font-size: 12px; padding: 6px; }
-    header { background: #fff; padding: 20px 16px; text-align: center; border-bottom: 2px solid #e67e22; }
-    header h1 { margin: 0; font-size: 24px; color: #2c3e50; }
-    header p { margin: 4px 0 0; font-size: 13px; color: #7f8c8d; }
-    .hero { background: linear-gradient(135deg, #d35400, #e67e22); color: #fff; padding: 36px 20px; text-align: center; }
-    .hero h2 { margin: 0 0 10px; font-size: 22px; }
-    .hero p { margin: 0; font-size: 14px; opacity: 0.95; }
-    .container { padding: 20px 16px; max-width: 600px; margin: 0 auto; }
-    .card { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    .card h3 { margin-top: 0; font-size: 18px; border-left: 4px solid #e67e22; padding-left: 10px; color: #2c3e50; }
-    .menu-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding: 10px 0; }
-    .menu-item:last-child { border-bottom: none; }
-    .price { font-weight: bold; color: #d35400; }
-    .photo-placeholder { background: #eee; color: #777; text-align: center; padding: 30px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
-    .cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #2c3e50; display: flex; justify-content: space-around; padding: 10px 0; }
-    .cta-bar a { color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; flex: 1; }
-    footer { text-align: center; font-size: 12px; color: #888; padding: 20px 16px 70px; }
+    :root {
+      --primary: #8b261d;
+      --primary-dark: #631812;
+      --accent: #c59b27;
+      --bg-cream: #f8f5ef;
+      --bg-dark: #1c1917;
+      --text-dark: #292524;
+      --text-muted: #57534e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    .mincho { font-family: 'Shippori Mincho', serif; }
+
+    /* サンプル通知バー */
+    .sample-bar {
+      background: #111;
+      color: #d6cbb8;
+      text-align: center;
+      font-size: 11px;
+      padding: 6px 12px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ヘッダー */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e7e0d4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-area h1 {
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .logo-area span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .header-links {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .header-links {
+        display: flex;
+        gap: 20px;
+      }
+      .header-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .header-links a:hover { color: var(--primary); }
+    }
+    .header-tel {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 50px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(139, 38, 29, 0.25);
+      transition: background 0.2s;
+    }
+    .header-tel:hover { background: var(--primary-dark); }
+
+    /* フルスクリーン風ヒーローセクション */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 60px 20px;
+      background: linear-gradient(rgba(20, 14, 12, 0.62), rgba(20, 14, 12, 0.72)),
+                  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      background: rgba(0, 0, 0, 0.45);
+      color: #f3d06b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      letter-spacing: 0.12em;
+      margin-bottom: 20px;
+    }
+    .hero h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: clamp(14px, 2vw, 16px);
+      color: #f0e8df;
+      margin-bottom: 28px;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      backdrop-filter: blur(4px);
+    }
+    .photo-note {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* 共通セクションレイアウト */
+    .section {
+      padding: 64px 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title span {
+      display: block;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+    .section-title h3 {
+      font-size: clamp(24px, 3.5vw, 32px);
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 2px;
+      background: var(--accent);
+      margin: 12px auto 0;
+    }
+
+    /* コンセプト（PCでは2カラム） */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      background: #fff;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+    @media (min-width: 768px) {
+      .concept-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px;
+        gap: 40px;
+      }
+    }
+    .concept-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .concept-text h4 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+    .concept-text p {
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    /* メニューグリッド（PCでは3カラム横並び） */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); }
+    .menu-img-wrap {
+      position: relative;
+      height: 200px;
+    }
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .menu-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-body h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .menu-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .menu-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      border-top: 1px dashed #e5dec9;
+      padding-top: 10px;
+      text-align: right;
+    }
+
+    /* 店舗情報・アクセス（PCでは2カラム：左情報・右地図） */
+    .access-wrap {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media (min-width: 768px) {
+      .access-wrap {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px;
+      }
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .info-table th, .info-table td {
+      padding: 13px 8px;
+      border-bottom: 1px solid #efeae1;
+      text-align: left;
+    }
+    .info-table th {
+      width: 28%;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    /* フッター＆スマホ固定バー */
+    footer {
+      background: var(--bg-dark);
+      color: #a8a29e;
+      text-align: center;
+      padding: 36px 20px 90px;
+      font-size: 13px;
+    }
+    @media (min-width: 768px) {
+      footer { padding-bottom: 36px; }
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(28, 25, 23, 0.96);
+      backdrop-filter: blur(6px);
+      display: flex;
+      padding: 10px 8px;
+      gap: 8px;
+      z-index: 200;
+    }
+    @media (min-width: 768px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 4px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .btn-call { background: var(--primary); }
+    .btn-map { background: #3f3a36; }
+    .btn-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
   </style>
 </head>
 <body>
-  <div class="sample-banner">※こちらはデザイン提案用の試作品（非公開サンプル）です</div>
+
+  <div class="sample-bar">※こちらはデザイン提案用の試作品（検索非公開サンプル・仮画像使用）です</div>
+
   <header>
-    <h1>岡文吾商店</h1>
-    <p>高崎市のボリューム満点レストラン・テイクアウト</p>
+    <div class="logo-area">
+      <h1 class="mincho">岡文吾商店</h1>
+      <span>群馬・高崎の極厚トンテキと洋食</span>
+    </div>
+    <div class="header-nav">
+      <nav class="header-links">
+        <a href="#concept">こだわり</a>
+        <a href="#menu">メニュー</a>
+        <a href="#access">店舗情報</a>
+      </nav>
+      <a href="tel:0273440211" class="header-tel">📞 027-344-0211</a>
+    </div>
   </header>
 
-  <div class="hero">
-    <h2>厚さ5センチのこだわり肉塊！</h2>
-    <p>名物トンテキから特製お弁当・窯焼きピザまでご用意しております</p>
-  </div>
-
-  <div class="container">
-    <div class="card">
-      <h3>おすすめ・テイクアウトメニュー</h3>
-      <div class="photo-placeholder">※正式導入時に、お店の自慢の料理写真に差し替えます</div>
-      <div class="menu-item"><span>厚さ5センチ！こだわりトンテキ</span><span class="price">店舗・テイクアウト</span></div>
-      <div class="menu-item"><span>各種お弁当（ハンバーグ・チキンステーキ等）</span><span class="price">テイクアウト可</span></div>
-      <div class="menu-item"><span>特製ピザ各種（マルゲリータ他）</span><span class="price">テイクアウト可</span></div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">GUNMA TAKASAKI ｜ LUNCH・DINNER・TAKEOUT</div>
+      <h2 class="mincho">厚さ5センチの衝撃。<br>記憶に残る極厚トンテキ</h2>
+      <p>ボリューム満点のこだわり肉料理から、ご自宅で楽しめる特製お弁当・窯焼きピザまで、お腹も心も満たす一皿をご提供いたします。</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">メニューを見る</a>
+        <a href="#access" class="btn-outline">店舗情報・アクセス</a>
+      </div>
     </div>
+    <span class="photo-note">※掲載写真はイメージです（導入時に貴店のお写真へ差し替えます）</span>
+  </section>
 
-    <div class="card">
-      <h3>店舗情報・アクセス</h3>
-      <p><strong>住所：</strong>群馬県高崎市上小塙町1018-4</p>
-      <p><strong>営業時間：</strong>11:00〜15:00 / 18:00〜</p>
-      <p><strong>電話番号：</strong>027-344-0211</p>
+  <section id="concept" class="section">
+    <div class="section-title">
+      <span>CONCEPT</span>
+      <h3 class="mincho">岡文吾商店のこだわり</h3>
     </div>
-  </div>
+    <div class="concept-grid">
+      <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80" alt="こだわり肉料理イメージ" class="concept-img">
+      <div class="concept-text">
+        <h4 class="mincho">「また来たい」と思える圧倒的ボリュームと味</h4>
+        <p>名物の「厚さ5センチのトンテキ」をはじめ、手ごねハンバーグやチキンステーキなど、食べ応え抜群の洋食メニューを一つひとつ丁寧に調理しています。</p>
+        <p>店内でのご飲食はもちろん、お電話一本でできたてのテイクアウト弁当や特製ピザもご用意可能です。</p>
+      </div>
+    </div>
+  </section>
 
-  <footer>&copy; 岡文吾商店 All Rights Reserved.</footer>
+  <section id="menu" class="section">
+    <div class="section-title">
+      <span>MENU</span>
+      <h3 class="mincho">看板・テイクアウトメニュー</h3>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80" alt="トンテキイメージ">
+          <span class="menu-badge">名物・人気No.1</span>
+        </div>
+        <div class="menu-body">
+          <div>
+            <h4>厚さ5センチのこだわりトンテキ</h4>
+            <p>圧倒的な厚みとジューシーな肉汁が自慢の看板メニュー。ガッツリ食べたいランチやディナーに最適です。</p>
+          </div>
+          <div class="menu-price">店内・テイクアウト対応</div>
+        </div>
+      </div>
 
-  <div class="cta-bar">
-    <a href="tel:0273440211">📞 電話する</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=岡文吾商店+高崎">📍 地図を見る</a>
-    <a href="https://www.instagram.com/ob.shouten/">📷 Instagram</a>
-  </div>
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="ハンバーグ弁当イメージ">
+          <span class="menu-badge">テイクアウト人気</span>
+        </div>
+        <div class="menu-body">
+          <div>
+            <h4>特製お弁当各種（ライス・サラダ付）</h4>
+            <p>和風オニオン・チーズクリーム・デミグラスなど選べるソースのハンバーグ弁当やチキンステーキ弁当をご用意。</p>
+          </div>
+          <div class="menu-price">お電話予約OK</div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="特製ピザイメージ">
+          <span class="menu-badge">ハーフ＆ハーフ可</span>
+        </div>
+        <div class="menu-body">
+          <div>
+            <h4>TAKE OUT ピザ各種</h4>
+            <p>定番のマルゲリータから照り焼きチキンまで豊富なラインナップ。2枚以上のご注文でさらにお得になります。</p>
+          </div>
+          <div class="menu-price">600円〜</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="section">
+    <div class="section-title">
+      <span>ACCESS & INFO</span>
+      <h3 class="mincho">店舗情報・アクセス</h3>
+    </div>
+    <div class="access-wrap">
+      <div>
+        <table class="info-table">
+          <tr>
+            <th>店名</th>
+            <td><strong>岡文吾商店</strong></td>
+          </tr>
+          <tr>
+            <th>住所</th>
+            <td>〒370-0077<br>群馬県高崎市上小塙町1018-4</td>
+          </tr>
+          <tr>
+            <th>営業時間</th>
+            <td>11:00〜15:00 / 18:00〜<br><small style="color:#777;">※最新の営業状況はInstagramをご確認ください</small></td>
+          </tr>
+          <tr>
+            <th>電話番号</th>
+            <td><a href="tel:0273440211" style="color:var(--primary); font-weight:bold; font-size:16px;">027-344-0211</a></td>
+          </tr>
+          <tr>
+            <th>SNS</th>
+            <td><a href="https://www.instagram.com/ob.shouten/" target="_blank" style="color:var(--primary); font-weight:bold;">Instagram公式アカウント (@ob.shouten)</a></td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <iframe class="map-frame" src="https://maps.google.com/maps?q=群馬県高崎市上小塙町1018-4&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="mincho" style="font-size:18px; color:#fff; margin-bottom:8px;">岡文吾商店</p>
+    <p>&copy; 岡文吾商店 All Rights Reserved.</p>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="tel:0273440211" class="btn-call">📞 電話予約</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=岡文吾商店+群馬県高崎市上小塙町1018-4" target="_blank" class="btn-map">📍 地図</a>
+    <a href="https://www.instagram.com/ob.shouten/" target="_blank" class="btn-insta">📷 Instagram</a>
+  </nav>
+
 </body>
 </html>
